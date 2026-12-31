@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 in Code · Niranjan Kumar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e6;color:#191931;font:16px Arial,sans-serif}main{max-width:1120px;margin:auto;padding:0 28px 26px}header,footer,.tools,.pair,.between{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer,.tag,.tools,a,button,.num{font: bold 12px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase}header{height:70px}header b{background:#20203c;color:white;padding:7px 8px}a{color:inherit;text-underline-offset:4px}h1{font-size:clamp(50px,8.7vw,106px);letter-spacing:-.08em;margin:12px 0 18px;line-height:.98}h1 span{color:#bc412e}figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:#302650}canvas{width:100%;display:block;image-rendering:pixelated}.tools{position:absolute;top:16px;right:16px}button{cursor:pointer;border:0;background:none;color:inherit}.tools button,.arrow{border-radius:25px;background:#191931;color:white;padding:12px 16px}.tools button:hover,.arrow:hover{background:#b83e2c}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 22px}nav button{position:relative;text-align:left;padding:10px 0;display:grid;gap:6px}nav button:before{content:"";height:4px;background:#242440;position:absolute;top:18px;left:0;right:0}nav button:last-child:before{right:0;background:repeating-linear-gradient(90deg,#b2ab9c 0 5px,transparent 5px 10px)}i{width:20px;height:20px;border:4px solid #191931;background:#f6f1e6;border-radius:50%;position:relative;margin-bottom:7px}nav strong{font:700 21px Arial;letter-spacing:-.04em;text-transform:none}nav [aria-pressed=true] i{background:#ee5d42;box-shadow:0 0 0 4px #f6f1e6}nav [aria-pressed=true],nav button:hover{color:#ae3625}article{display:grid;grid-template-columns:1fr 1.35fr;gap:34px;border-top:2px solid;padding:26px 0}h2{font-size:clamp(28px,3.1vw,42px);line-height:1.03;letter-spacing:-.05em;margin:12px 0}p{line-height:1.55;font-size:18px;margin:0 0 12px;max-width:57ch}.tag{color:#ae3625}.arrow{font:22px Arial;padding:7px 15px}footer{border-top:1px solid #bbb5a8;padding-top:18px;font-size:11px}.pair{justify-content:flex-start}.num{margin-right:5px}button:focus-visible,a:focus-visible{outline:3px solid #007e83;outline-offset:3px}
+@media(max-width:650px){main{padding:0 17px 24px}header,footer{font-size:9px;letter-spacing:.35px}header{height:54px}h1{font-size:12.7vw}canvas{width:175%;margin-left:-52%}.tools{top:8px;right:8px}.tools button{font-size:10px;padding:9px}nav{margin:10px 0}nav strong{font-size:clamp(13px,3.6vw,19px)}nav button{font-size:10px;letter-spacing:0}article{display:block;padding:18px 0}p{font-size:16px}.between{margin-top:16px}footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><div><b>NK</b> &nbsp; Niranjan Kumar</div><div>Bengaluru &nbsp; / &nbsp; India</div></header>
+<h1>My <span>2026</span> in Code</h1>
+<figure><canvas width="600" height="161" role="img" aria-label="Pixel art of a purple metro train crossing Bengaluru at sunset"></canvas><div class="tools"><button id="motion">Ⅱ Pause train</button></div></figure>
+<nav aria-label="Choose a project stop"></nav>
+<article aria-live="polite"><div><div class="tag" id="tag"></div><h2></h2></div><div><p></p><div class="between"><a id="commit" target="_blank" rel="noopener">View commit ↗</a><div class="pair"><span class="num"></span><button class="arrow" aria-label="Previous project">←</button><button class="arrow" aria-label="Next project">→</button></div></div></div></article>
+<footer><span>Four selected commits · Dates in UTC</span><a href="https://github.com/niranjankumar7">GitHub ↗</a></footer>
+</main>
+<script>
+const rows=[["2026-03-15T08:17:53Z","https://github.com/niranjankumar7/interview-tracker/commit/143f6375afddbd9eb1e08ab1a188b2abe95780fb","feat: multi-card creation from single prompt"],["2026-03-20T18:37:30Z","https://github.com/niranjankumar7/parabank-automation/commit/521a0b12c0c466594b6180a39ea2d2f8b8aedcdf","complete scenario passing and built framework with clean POM architecture"],["2026-03-25T18:54:44Z","https://github.com/niranjankumar7/apitestsplaywright/commit/12e206a36bf617cd8944af3542947170ebad41b1","completed adding API tests and built framework"],["2026-06-19T08:08:28Z","https://github.com/niranjankumar7/plotline/commit/cbe92ac987215485cb8ffb5dd8d9c589cd48ac0c","Refocus homepage on inventory browsing"]];
+const stories=[
+['Blueprint','AI workflows','One prompt, several cards','I built Blueprint to keep interview prep and job applications in one place. Adding a card for every task took too many clicks, so I taught the assistant to turn one prompt into several cards. My next question was how to check that it created exactly the right ones.'],
+['ParaBank','Browser testing','Follow the money','A transfer can show a success message while the balances tell a different story. In ParaBank, I used Playwright to register a test user, open a second account and follow a transfer across both accounts. That gave me two places to check what changed.'],
+['Cart Offer','API testing','Who gets the offer?','Two people can put the same item in their carts and qualify for different offers. I moved below the browser and wrote Playwright tests for the cart API. I separated the calls from the scenarios so I could change the user segment without rewriting the setup.'],
+['Plotline','Product design','Put listings first','For my real estate prototype, I tried looking at the homepage through a buyer’s eyes. I moved inventory browsing to the front so someone could set a budget, filter by stage and open a listing. The first useful action became the homepage itself.']];
+const $=s=>document.querySelector(s),buttons=stories.map(([name],i)=>{let b=document.createElement('button');b.innerHTML='<i></i>'+rows[i][0].slice(8,10)+(i===3?' Jun':' Mar')+'<strong>'+name+'</strong>';b.onclick=()=>go(i);$('nav').append(b);return b});
+let pos=0;
+function go(i){pos=(i+4)%4;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===pos));let [name,area,title,body]=stories[pos];$('#tag').textContent=name+' / '+area;$('h2').textContent=title;$('p').textContent=body;$('#commit').href=rows[pos][1];$('.num').textContent='0'+(pos+1)+' / 04';location.hash='stop-'+(pos+1);draw()}
+function fromHash(){go(Number(location.hash.match(/^#stop-([1-4])$/)?.[1]||1)-1)}
+onhashchange=fromHash;document.querySelectorAll('.arrow').forEach((b,i)=>b.onclick=()=>go(pos+2*i-1));
+const c=$('canvas').getContext('2d'),bg=document.createElement('canvas');bg.width=600;bg.height=161;let g=bg.getContext('2d');
+function box(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+let seed=9;function rand(n){seed=(seed*16807)%2147483647;return seed%n}
+let grad=g.createLinearGradient(0,0,0,128);['#7058ab','#df7e99','#ffab70','#ffdc86'].forEach((v,i)=>grad.addColorStop(i/3,v));box(0,0,600,161,grad);
+for(let y=-37;y<=37;y++){let w=Math.round(Math.sqrt(1369-y*y));box(376-w,63+y,w*2,1,'#ffedaa')}
+for(let i=0;i<25;i++){let x=rand(600),y=rand(77);for(let j=0;j<5;j++)box(x+rand(42),y+rand(6),12+rand(37),1+rand(3),'#ffb59a88')}
+for(let i=0;i<10;i++){let x=rand(320)+50,y=rand(44)+10;box(x,y,2,1,'#372755');box(x+2,y+1,2,1,'#372755');box(x+4,y,2,1,'#372755')}
+for(let l=0;l<2;l++)for(let x=0;x<600;){let w=8+rand(20),h=16+rand(34)+l*9,y=126-h+l*12,col=['#976292','#574374'][l];box(x,y,w,100,col);box(x+3,y-4,5,4,col);if(rand(3)==0)box(x+5,y-13,1,14,col);for(let j=x+2;j<x+w-2;j+=4)for(let k=y+4;k<130;k+=6)if(rand(3))box(j,k,2,3,rand(3)?'#ffc783':'#be84a1');x+=w+1}
+const ink='#241e42';
+for(let x of [94,135,176]){let y=x===135?45:64;box(x-11,y,22,50,ink);for(let j=0;j<13;j++){let w=Math.round(Math.sqrt(144-j*j));box(x-w,y-j,2*w,1,ink)}box(x-1,y-23,2,14,ink);for(let j=-8;j<10;j+=5)box(x+j,y+5,2,8,'#ffb870')}
+box(78,86,116,22,ink);for(let x=81;x<194;x+=6)box(x,89,3,13,'#ee9773');
+for(let x=0;x<600;x+=68){box(x,130,8,31,ink);box(x-5,130,18,7,ink);box(x+4,90,1,31,ink);box(x,89,15,1,ink)}
+box(0,91,600,1,ink);box(0,122,600,9,ink);box(0,124,600,2,'#9a6499');
+for(let i=0;i<240;i++){let x=rand(601),y=143+rand(14);box(x,y,17,20,ink);box(x+3,y-4,9,5,ink)}
+let offset=157,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){c.drawImage(bg,0,0);g=c;for(let j=0;j<6;j++){let x=Math.floor(offset)+56*j;box(x,100,55,21,ink);box(x+1,101,53,17,'#f7dfc5');box(x+1,113,53,4,'#9742b8');box(x+5,98,34,2,ink);for(let k=0;k<5;k++){box(x+3+k*10,104,8,7,ink);box(x+4+k*10,105,6,4,k===pos?'#ffbc5c':'#716397')}box(x+48,112,4,6,ink);box(x+5,119,9,3,ink);box(x+42,119,9,3,ink);if(j===5)box(x+53,114,3,2,'#fff5b0')}}
+function label(){$('#motion').textContent=playing?'Ⅱ Pause train':'▶ Start train'}
+$('#motion').onclick=()=>{playing=!playing;label()};label();fromHash();setInterval(()=>{if(playing&&!document.hidden){offset+=1;if(offset>600)offset=-335;draw()}},50);
+</script></html>
